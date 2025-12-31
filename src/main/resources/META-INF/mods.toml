@@ -27,8 +27,8 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modid = "mekanism"
-mandantory = true
+modId = "mekanism"
+mandatory = true
 versionRange = "${mekanism_version_range}"
 ordering = "NONE"
 side = "CLIENT"
