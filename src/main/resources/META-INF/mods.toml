@@ -26,5 +26,12 @@ versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.${mod_id}]]
+modid = "mekanism"
+mandantory = true
+versionRange = "${mekanism_version_range}"
+ordering = "NONE"
+side = "CLIENT"
+
 #[modproperties.${mod_id}]
 #catalogueImageIcon = "${mod_id}.png"

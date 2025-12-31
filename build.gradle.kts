@@ -21,13 +21,15 @@ object ModConfig {
     const val mapping_channel = "parchment"
     const val mapping_version = "2023.09.03-1.20.1"
 
-    const val mod_id = "examplemod"
-    const val mod_name = "Example Mod"
+    const val mod_id = "mek_nutcracker"
+    const val mod_name = "Mekanism: The Nutcracker"
     const val mod_license = "MIT"
     const val mod_version = "0.1.0"
-    const val mod_group_id = "io.github.meatwo310.examplemod"
+    const val mod_group_id = "io.github.meatwo310.mek_nutcracker"
     const val mod_authors = "Meatwo310"
-    const val mod_description = ""
+    const val mod_description = "Enable Mekanism's Christmas sounds (Nutcracker) all year round."
+
+    const val mekanism_version_range = "[${minecraft_version}-10,)"
 }
 
 version = ModConfig.mod_version
@@ -115,6 +117,10 @@ repositories {
             includeGroup("curse.maven")
         }
     }
+
+    maven {
+        url = uri("https://modmaven.dev/")
+    }
 }
 
 dependencies {
@@ -135,6 +141,7 @@ dependencies {
     runtimeOnly(fg.deobf("curse.maven:jei-integration-265917:4999754"))
 
     // Mod Dependencies
+    implementation(fg.deobf("curse.maven:mekanism-268560:6552911"))
 }
 
 mixin {
@@ -155,6 +162,8 @@ tasks.named<ProcessResources>("processResources") {
         "mod_version" to ModConfig.mod_version,
         "mod_authors" to ModConfig.mod_authors,
         "mod_description" to ModConfig.mod_description,
+
+        "mekanism_version_range" to ModConfig.mekanism_version_range
     )
 
     inputs.properties(replaceProperties)
